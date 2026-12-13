@@ -31,6 +31,9 @@ get_struckec14sweden <- function(db_url = get_db_url("struckec14sweden")) {
   struckec14sweden <- db_raw %>%
 
     # build shortref based on last five columns ()
+    # as reference is separated into five columns:
+    # author, publication_year, title, journal & place_of_publication
+    # these field are concatenated using do.call() and dplyr::pick()
     dplyr::mutate(
       shortref = do.call(
         paste,
