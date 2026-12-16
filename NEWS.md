@@ -1,3 +1,7 @@
+# 5.3.1 (2026-12-16)
+
+- updated `get_calpal` to use the CalPal Edition 2026.11 (the data is still read from the mirror at [nevrome/CalPal-Database](https://github.com/nevrome/CalPal-Database), but that now has the latest version extracted from the CalPal software package published on Zenodo)
+
 # 5.3.0 (2026-08-08)
 
 - added getter function for tegiszhol database: `get_tegiszhol`

@@ -7,10 +7,11 @@ get_calpal <- function(db_url = get_db_url("calpal")) {
   # read data
   calpal <- db_url %>%
     data.table::fread(
-      sep = "\t",
+      sep = ",",
       na.strings = c("", "nd", "--", "n/a", "NoCountry"),
       encoding = "UTF-8",
       drop = c(
+        "TABLE",
         "ID",
         "PHASE",
         "LOCUS",
@@ -18,7 +19,8 @@ get_calpal <- function(db_url = get_db_url("calpal")) {
         "CALSTD",
         "SITEINFO",
         "SUBPERIOD",
-        "TABLE"
+        "DELTAR",
+        "DELTAR_STD"
       ),
       colClasses = "character",
       showProgress = FALSE
@@ -38,7 +40,12 @@ get_calpal <- function(db_url = get_db_url("calpal")) {
       country = .data[["COUNTRY"]],
       lat = .data[["LATITUDE"]],
       lon = .data[["LONGITUDE"]],
-      shortref = .data[["REFERENCE"]]
+      shortref = .data[["REFERENCE"]],
+      comment = ifelse(
+        is.na(.data[["DATABASE"]]),
+        NA_character_,
+        paste("source database:", .data[["DATABASE"]])
+      )
     ) %>%
     add_sourcedb_columns("calpal") %>%
     as.c14_date_list()
