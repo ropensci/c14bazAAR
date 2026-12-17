@@ -1,4 +1,4 @@
-context("generally useful heper functions")
+context("generally useful helper functions")
 
 # check_if_columns_are_present
 test_that("check_if_columns_are_present works", {
