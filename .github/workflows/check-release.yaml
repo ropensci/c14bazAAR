@@ -33,10 +33,5 @@ jobs:
         with:
           extra-packages: |
             any::rcmdcheck
-            any::covr
 
       - uses: r-lib/actions/check-r-package@v2
-
-      - name: Test coverage
-        run: covr::codecov()
-        shell: Rscript {0}
